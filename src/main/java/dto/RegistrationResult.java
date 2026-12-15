@@ -1,0 +1,17 @@
+package dto;
+
+import lombok.*;
+
+import java.util.List;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@ToString
+public class RegistrationResult {
+    private SessionUser user;
+    @ToString.Exclude
+    private List<String> recoveryWords;
+}

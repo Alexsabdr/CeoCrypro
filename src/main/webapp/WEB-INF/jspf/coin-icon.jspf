@@ -1,0 +1,1 @@
+<c:choose><c:when test="${not empty iconCoin.iconFileId}"><img class="coin-icon" src="${ctx}/files?id=${iconCoin.iconFileId}" alt=""></c:when><c:otherwise><span class="coin-icon">${fn:substring(iconCoin.symbol, 0, 1)}</span></c:otherwise></c:choose>

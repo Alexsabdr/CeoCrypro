@@ -1,0 +1,25 @@
+<%@ page pageEncoding="UTF-8" %>
+<div class="table-wrap">
+    <table>
+        <thead><tr><th>№</th><th>Время</th><th>Откуда</th><th>Куда</th><th>Монета</th><th class="num">Количество</th><th>Статус</th></tr></thead>
+        <tbody>
+        <c:forEach var="tr" items="${transferList}">
+            <tr>
+                <td>${tr.id}</td>
+                <td>${f:millis(tr.createdAt)}</td>
+                <td><a class="hash" title="${tr.fromAddress}" href="${ctx}/blocks?q=${tr.fromAddress}">${fn:substring(tr.fromAddress, 0, 9)}…${fn:substring(tr.fromAddress, fn:length(tr.fromAddress) - 4, fn:length(tr.fromAddress))}</a><c:if test="${tr.fromAddress == myAddress}"> <span class="hint">(${empty selfLabel ? 'вы' : selfLabel})</span></c:if></td>
+                <td><a class="hash" title="${tr.toAddress}" href="${ctx}/blocks?q=${tr.toAddress}">${fn:substring(tr.toAddress, 0, 9)}…${fn:substring(tr.toAddress, fn:length(tr.toAddress) - 4, fn:length(tr.toAddress))}</a><c:choose><c:when test="${tr.toAddress == myAddress}"> <span class="hint">(${empty selfLabel ? 'вы' : selfLabel})</span></c:when><c:when test="${empty tr.toUserId}"> <span class="hint">(внешний)</span></c:when></c:choose></td>
+                <td><c:out value="${tr.coin.symbol}"/></td>
+                <td class="num mono ${empty myAddress ? '' : (tr.toAddress == myAddress ? 'pnl-positive' : 'pnl-negative')}">${empty myAddress ? '' : (tr.toAddress == myAddress ? '+' : '−')}<fmt:formatNumber value="${tr.amount}" minFractionDigits="0" maxFractionDigits="8" groupingUsed="false"/></td>
+                <td>
+                    <c:choose>
+                        <c:when test="${not empty tr.blockId}"><a href="${ctx}/blocks/details?id=${tr.blockId}">в блоке #${tr.blockId}</a></c:when>
+                        <c:otherwise><span class="badge open">в процессе</span></c:otherwise>
+                    </c:choose>
+                </td>
+            </tr>
+        </c:forEach>
+        <c:if test="${empty transferList}"><tr><td colspan="7" class="empty">Переводов нет.</td></tr></c:if>
+        </tbody>
+    </table>
+</div>

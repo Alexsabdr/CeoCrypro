@@ -1,0 +1,42 @@
+<%@ page pageEncoding="UTF-8" %>
+<div class="field">
+    <span class="label">Способ</span>
+    <div class="pay-methods" role="radiogroup">
+        <label class="pay-method"><input type="radio" name="method" value="card" checked> 💳 Карта</label>
+        <label class="pay-method"><input type="radio" name="method" value="sbp"> ⚡ СБП</label>
+    </div>
+</div>
+
+<div class="pay-fields" data-method="card">
+    <div class="field">
+        <label for="cardNumber">Номер карты</label>
+        <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19" required>
+    </div>
+    <div class="field-row">
+        <div class="field">
+            <label for="cardExpiry">Срок действия</label>
+            <input id="cardExpiry" name="cardExpiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="ММ/ГГ" maxlength="5" required>
+        </div>
+        <div class="field">
+            <label for="cardCvv">CVV</label>
+            <input id="cardCvv" name="cardCvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="•••" maxlength="3" required>
+        </div>
+    </div>
+</div>
+
+<div class="pay-fields" data-method="sbp" hidden>
+    <div class="field">
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
+    </div>
+    <div class="field">
+        <label for="bank">Банк</label>
+        <select id="bank" name="bank" required>
+            <c:forEach var="bank" items="${banks}">
+                <option value="${bank}"><c:out value="${bank}"/></option>
+            </c:forEach>
+        </select>
+    </div>
+</div>
+<p class="hint">Деньги не списываются, реквизиты только проверяются и нигде не сохраняются.</p>
+<script src="${ctx}/js/payment.js?v=jq1" defer></script>
